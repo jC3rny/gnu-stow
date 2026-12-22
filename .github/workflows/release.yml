@@ -1,0 +1,42 @@
+# Builds the release assets on every push to main and every pull request
+# into main; for a v*-win.* tag it also publishes them as a GitHub release,
+# with the tag message as notes.
+
+name: Release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*-win.*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  release:
+    # Pinned: automake >= 1.17 (newer Ubuntu) fails on Stow 2.4.1's build files.
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0  # make writes ChangeLog from git log
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y autoconf automake texinfo texlive \
+            libtest-output-perl libio-stringy-perl
+
+      - name: Build
+        run: bash .github/scripts/build-release.sh
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME" dist/*
+          --verify-tag --title "$GITHUB_REF_NAME" --notes-from-tag
