@@ -5,7 +5,8 @@
 >
 > Changes against upstream (2026-12-22):
 > - `stow.ps1`: GNU Stow ported to PowerShell, for Windows
-> - this notice and the section below
+> - `.github/workflows/release.yml`, `.github/scripts/build-release.sh`: release builds
+> - this notice and the two sections below
 >
 > Everything else is GNU Stow 2.4.1, unmodified.
 
@@ -25,6 +26,18 @@ cd ~\dotfiles
 .\stow.ps1 -R vim        # restow
 .\stow.ps1 -D zsh        # unstow
 ```
+
+Releases
+--------
+
+A tag `v<upstream version>-win.<n>` publishes a GitHub release with:
+
+| Asset | What it is |
+|---|---|
+| `stow-<version>.tar.gz` | source tarball from `make dist`, the same kind GNU publishes |
+| `stow-<version>-bin.tar.gz` | stow built and installed under `/usr/local`; needs only Perl: `sudo tar -xzf stow-<version>-bin.tar.gz -C /` |
+| `stow.ps1` | the PowerShell port |
+| `SHA256SUMS` | checksums: `shasum -a 256 -c SHA256SUMS` |
 
 ---
 
