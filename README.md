@@ -1,3 +1,33 @@
+> [!IMPORTANT]
+> This is not the official GNU Stow repository. It is Jan Černý's fork of
+> [GNU Stow](https://www.gnu.org/software/stow/), based on the upstream
+> release v2.4.1 from https://git.savannah.gnu.org/git/stow.git.
+>
+> Changes against upstream (2026-12-22):
+> - `stow.ps1`: GNU Stow ported to PowerShell, for Windows
+> - this notice and the section below
+>
+> Everything else is GNU Stow 2.4.1, unmodified.
+
+Windows
+-------
+
+GNU Stow needs Perl, so on Windows use `stow.ps1` (PowerShell 7.2+). It is a
+function-by-function port with the same options, `.stowrc` files, messages and
+behaviour, so the manual applies (`stow.ps1 --help`). As with stow, the stow
+directory is the current one and the target is its parent. Creating symbolic
+links needs Developer Mode or an elevated shell.
+
+```powershell
+cd ~\dotfiles
+.\stow.ps1 -nv vim zsh   # show what would change
+.\stow.ps1 vim zsh       # stow
+.\stow.ps1 -R vim        # restow
+.\stow.ps1 -D zsh        # unstow
+```
+
+---
+
 [![Build Status](https://travis-ci.org/aspiers/stow.svg)](https://travis-ci.org/aspiers/stow)
 [![Coverage Status](https://coveralls.io/repos/aspiers/stow/badge.svg?branch=master&service=github)](https://coveralls.io/github/aspiers/stow?branch=master)
 
