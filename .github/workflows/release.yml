@@ -24,6 +24,11 @@ jobs:
         with:
           fetch-depth: 0  # make writes ChangeLog from git log
 
+      # checkout replaces the pushed tag with a lightweight one, which
+      # leaves gh release create --notes-from-tag without the tag message
+      - name: Restore annotated tags
+        run: git fetch --tags --force
+
       - name: Install build dependencies
         run: |
           sudo apt-get update
