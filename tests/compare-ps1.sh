@@ -6,7 +6,10 @@
 # symbolic links needs Developer Mode or an elevated shell.
 # usage: tests/compare-ps1.sh [case-name-regex]
 REPO=$(cd "$(dirname "$0")/.." && pwd)
-W=$(mktemp -d)
+# Use the long form of the temp path: TEMP can be an 8.3 short path
+# (C:\Users\RUNNER~1 on GitHub's runners), and Perl and pwsh report the long
+# one, which normalize would not replace.
+W=$(cygpath -u "$(cygpath -w -l "$(mktemp -d)")")
 PERL=/usr/bin/perl  # Git for Windows' Perl, which makes native links with MSYS below
 PS1FILE=$(cygpath -m "$REPO/stow.ps1")
 export MSYS=winsymlinks:nativestrict
