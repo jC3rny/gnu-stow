@@ -1,6 +1,6 @@
-# Builds the release assets on every push to main and every pull request
-# into main; for a v*-win.* tag it also publishes them as a GitHub release,
-# with the tag message as notes.
+# Checks stow.ps1 against GNU Stow and builds the release assets on every
+# push to main and every pull request into main; for a v*-win.* tag it also
+# publishes them as a GitHub release, with the tag message as notes.
 
 name: Release
 
@@ -13,7 +13,21 @@ on:
   workflow_dispatch:
 
 jobs:
+  compare-ps1:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      # Git for Windows checks out with CRLF, which breaks the bash and Perl sources
+      - run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v5
+
+      - name: Compare stow.ps1 with GNU Stow
+        shell: bash
+        run: bash tests/compare-ps1.sh
+
   release:
+    needs: compare-ps1
     # Pinned: automake >= 1.17 (newer Ubuntu) fails on Stow 2.4.1's build files.
     runs-on: ubuntu-24.04
     permissions:
